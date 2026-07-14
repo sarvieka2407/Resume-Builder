@@ -1,0 +1,76 @@
+Django is a web framework written in Python. 
+It is a bundle of code, libraries, and tools that lives inside your project folder. 
+It gives you the blueprint and scaffolding to build your application (like your resume database models, routing, and forms). 
+
+# django-admin startproject config . 
+config folder is the brain of the entire website 
+settings.py: this is where you configure your database connections, register new apps (like your resume app), manage security keys, and set up static file paths.
+
+urls.py: it looks at incoming web traffic and delegates it to the right application.
+
+wsgi.py / asgi.py: These are deployment configuration files. You rarely touch them while coding, but web servers (like Gunicorn or Daphne) use them to run your Python code in production when your website goes live on the internet.
+
+
+# manage.py : 
+python manage.py runserver => manage.py => Loads config/settings.py => starts django => uses config/urls.py => directs to resume/urls.py => routes requests to your app
+
+
+# python manage.py startapp resume 
+Creates a django app. (features of the websites, apps => modules)
+Django uses this structure so that your code stays modular. If you wanted to add user authentication tomorrow, you wouldn't write it inside 
+your resume folder; you would run python manage.py startapp accounts to create a separate login component.
+
+default scaffolding django creates on 'startapp' : 
+resume/
+├── migrations/    # 📁 Default folder (contains an empty __init__.py)
+├── __init__.py    # 📄 Default file (tells Python this folder is a package)
+├── admin.py       # 📄 Default file (comes empty with just an admin import)
+├── apps.py        # 📄 Default file (contains basic app configuration metadata)
+├── models.py      # 📄 Default file (comes empty, ready for your database tables)
+├── tests.py       # 📄 Default file (comes empty, ready for your unit tests)
+└── views.py       # 📄 Default file (comes empty, ready for your request logic)
+
+on doing startapp , Django only creates the folder structure, but your central project has no idea it exists yet.(config folder)
+so in settings.py in the config folder: 
+
+in 
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'resume' (we have to add this) 
+]
+
+ INSTALLED_APPS is like Django's list of active apps.
+
+wheen Django starts up.
+The first thing it asks is:
+"Which apps am I supposed to load?" 
+
+so our app - resume should be a part of the list.
+
+# python manage.py runserver 
+this starts django's developemnt server 
+This command starts a local server (usually on port 8000) and waits for browser requests. 
+
+# python manage.py makemigrations 
+It scans your code and looks for changes (e.g., you added an Experience model or added a gpa field to Education).
+The output: It doesn't touch your database yet. 
+Instead, it writes a human-readable Python blueprint file inside your app's migrations/ folder (like 0001_initial.py). 
+Think of this as *staging your changes* or creating a blueprint before construction begins.
+
+# python manage.py migrate
+"Hey Django, take those blueprints you just drafted and actually execute them inside my live database."
+What it does: It reads your migrations/ folder, looks for any blueprints that haven't been applied yet, 
+converts that Python blueprint into raw SQL code, and runs it against your database.
+
+The output: Your database tables are structurally created or altered. Your database is now perfectly in sync with your Python code!
+
+# python manage.py createsuperuser 
+an admin account that lets you log into Django's admin dashboard at /admin 
+access the databse 
+

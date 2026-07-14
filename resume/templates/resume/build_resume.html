@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Resume</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #6366f1;
+            --accent-secondary: #4f46e5;
+            --gradient-accent: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --border-color: #334155;
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            --font-outfit: 'Outfit', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 320px;
+            background-color: #0b0f19;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem 1.5rem;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            font-family: var(--font-outfit);
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-link:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .sidebar-link.active {
+            color: var(--text-primary);
+            background: rgba(99, 102, 241, 0.15);
+            border-left: 4px solid var(--accent-primary);
+            font-weight: 600;
+        }
+
+        .btn-view-resume {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-accent);
+            color: white;
+            padding: 0.9rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            font-family: var(--font-outfit);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-view-resume:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /* Main Workspace Styling */
+        .workspace {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 3rem 4rem;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .workspace-title h1 {
+            font-family: var(--font-outfit);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .workspace-title p {
+            color: var(--text-secondary);
+            margin: 0.5rem 0 0 0;
+            font-size: 1rem;
+        }
+
+        /* Section Container */
+        .builder-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-outfit);
+            font-size: 1.6rem;
+            margin: 0;
+        }
+
+        .btn-add {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-outfit);
+        }
+
+        .btn-add:hover {
+            background-color: var(--accent-primary);
+            color: white;
+        }
+
+        /* Saved Cards */
+        .saved-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .saved-card {
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .saved-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .saved-card-content {
+            flex-grow: 1;
+        }
+
+        .saved-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .saved-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .saved-date {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 500;
+        }
+
+        .saved-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .saved-detail {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .card-links a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .card-links a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-delete {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 6px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-delete:hover {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        /* Form styling inside Builder */
+        .section-form {
+            background-color: #0f172a;
+            border: 1px solid var(--accent-primary);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            background-color: #1e293b;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.7rem 0.9rem;
+            color: var(--text-primary);
+            font-family: var(--font-inter);
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .btn-form {
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-outfit);
+        }
+
+        .btn-form-save {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-form-save:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-form-cancel {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-form-cancel:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #10b981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+                overflow: auto;
+                height: auto;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .workspace {
+                padding: 2rem;
+                overflow-y: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div>
+            <a href="{% url 'home' %}" class="sidebar-brand">ResuForge</a>
+            <div class="sidebar-nav">
+                <a href="#section-personal" class="sidebar-link active">Personal Information</a>
+                <a href="#section-education" class="sidebar-link">Education</a>
+                <a href="#section-experience" class="sidebar-link">Experience</a>
+                <a href="#section-project" class="sidebar-link">Projects</a>
+                <a href="#section-skills" class="sidebar-link">Skills</a>
+                <a href="#section-certification" class="sidebar-link">Certifications</a>
+                <a href="#section-achievement" class="sidebar-link">Achievements</a>
+            </div>
+        </div>
+        
+        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 1rem;">
+           <a href="{% url 'view_resume' id=resume.id %}" class="btn-view-resume">
+                Preview Resume
+            </a>
+            <a href="{% url 'home' %}" style="text-align: center; color: var(--text-secondary); text-decoration: none; font-size: 0.85rem;">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace" id="workspace">
+        <div class="workspace-header">
+            <div class="workspace-title">
+                <h1>Edit Resume Sections</h1>
+                <p>Add unlimited records for each section. All changes are saved instantly.</p>
+            </div>
+        </div>
+
+        <!-- Section: Personal Info (Static visual summary) -->
+        <section id="section-personal" class="builder-section">
+            <div class="section-header">
+                <h2>Personal Information</h2>
+                <a href="{% url 'create_resume' %}?edit={{ resume.id }}" class="btn-add" style="text-decoration: none;">Edit Contact Info</a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; font-size: 0.95rem; color: var(--text-secondary);">
+                <div><strong>Full Name:</strong> <span style="color: var(--text-primary)">{{ resume.full_name }}</span></div>
+                <div><strong>Title:</strong> <span style="color: var(--text-primary)">{{ resume.professional_title|default:"-" }}</span></div>
+                <div><strong>Email:</strong> <span style="color: var(--text-primary)">{{ resume.email }}</span></div>
+                <div><strong>Phone:</strong> <span style="color: var(--text-primary)">{{ resume.phone }}</span></div>
+                <div class="full-width"><strong>Location:</strong> <span style="color: var(--text-primary)">{{ resume.location }}</span></div>
+                <div class="full-width"><strong>Summary:</strong> <p style="color: var(--text-primary); margin: 0.25rem 0 0 0; line-height: 1.5; white-space: pre-line;">{{ resume.summary }}</p></div>
+            </div>
+        </section>
+
+        <!-- Section: Education -->
+        <section id="section-education" class="builder-section">
+            <div class="section-header">
+                <h2>Education</h2>
+                <button type="button" class="btn-add" onclick="addForm('education')">+ Add Education</button>
+            </div>
+            <div class="active-forms" id="education-forms"></div>
+            <div class="saved-list" id="education-saved-list">
+                {% for edu in educations %}
+                    <div class="saved-card" id="saved-education-{{ edu.id }}">
+                        <div class="saved-card-content">
+                            <div class="saved-card-header">
+                                <span class="saved-title">{{ edu.institution }}</span>
+                                <span class="saved-date">{{ edu.start_date }} - {{ edu.end_date }}</span>
+                            </div>
+                            <div class="saved-subtitle">{{ edu.degree }} in {{ edu.field_of_study }}{% if edu.grade %} ({{ edu.grade }}){% endif %}</div>
+                            {% if edu.description %}
+                                <div class="saved-detail">{{ edu.description }}</div>
+                            {% endif %}
+                        </div>
+                        <button type="button" class="btn-delete" onclick="deleteEntry('education', {{ edu.id }})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Section: Experience -->
+        <section id="section-experience" class="builder-section">
+            <div class="section-header">
+                <h2>Experience</h2>
+                <button type="button" class="btn-add" onclick="addForm('experience')">+ Add Experience</button>
+            </div>
+            <div class="active-forms" id="experience-forms"></div>
+            <div class="saved-list" id="experience-saved-list">
+                {% for exp in experiences %}
+                    <div class="saved-card" id="saved-experience-{{ exp.id }}">
+                        <div class="saved-card-content">
+                            <div class="saved-card-header">
+                                <span class="saved-title">{{ exp.company }}</span>
+                                <span class="saved-date">{{ exp.start_date }} - {{ exp.end_date }}</span>
+                            </div>
+                            <div class="saved-subtitle">{{ exp.role }}{% if exp.location %} | {{ exp.location }}{% endif %}</div>
+                            <div class="saved-detail">{{ exp.description }}</div>
+                        </div>
+                        <button type="button" class="btn-delete" onclick="deleteEntry('experience', {{ exp.id }})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Section: Projects -->
+        <section id="section-project" class="builder-section">
+            <div class="section-header">
+                <h2>Projects</h2>
+                <button type="button" class="btn-add" onclick="addForm('project')">+ Add Project</button>
+            </div>
+            <div class="active-forms" id="project-forms"></div>
+            <div class="saved-list" id="project-saved-list">
+                {% for proj in projects %}
+                    <div class="saved-card" id="saved-project-{{ proj.id }}">
+                        <div class="saved-card-content">
+                            <div class="saved-card-header">
+                                <span class="saved-title">{{ proj.title }}</span>
+                            </div>
+                            <div class="saved-subtitle">{{ proj.tech_stack }}</div>
+                            <div class="saved-detail">
+                                {{ proj.description }}
+                                {% if proj.github or proj.live_demo %}
+                                    <div class="card-links" style="margin-top: 0.5rem;">
+                                        {% if proj.github %}<a href="{{ proj.github }}" target="_blank">GitHub</a>{% endif %}
+                                        {% if proj.github and proj.live_demo %} | {% endif %}
+                                        {% if proj.live_demo %}<a href="{{ proj.live_demo }}" target="_blank">Live Demo</a>{% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <button type="button" class="btn-delete" onclick="deleteEntry('project', {{ proj.id }})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Section: Skills -->
+        <section id="section-skills" class="builder-section">
+            <div class="section-header">
+                <h2>Skills</h2>
+                <button type="button" class="btn-add" onclick="addForm('skills')">+ Add Skill Category</button>
+            </div>
+            <div class="active-forms" id="skills-forms"></div>
+            <div class="saved-list" id="skills-saved-list">
+                {% for skill in skills %}
+                    <div class="saved-card" id="saved-skills-{{ skill.id }}">
+                        <div class="saved-card-content">
+                            <div class="saved-card-header">
+                                <span class="saved-title">{{ skill.category_name }}</span>
+                            </div>
+                            <div class="saved-subtitle" style="margin-bottom: 0;">{{ skill.skills }}</div>
+                        </div>
+                        <button type="button" class="btn-delete" onclick="deleteEntry('skills', {{ skill.id }})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Section: Certifications -->
+        <section id="section-certification" class="builder-section">
+            <div class="section-header">
+                <h2>Certifications</h2>
+                <button type="button" class="btn-add" onclick="addForm('certification')">+ Add Certification</button>
+            </div>
+            <div class="active-forms" id="certification-forms"></div>
+            <div class="saved-list" id="certification-saved-list">
+                {% for cert in certifications %}
+                    <div class="saved-card" id="saved-certification-{{ cert.id }}">
+                        <div class="saved-card-content">
+                            <div class="saved-card-header">
+                                <span class="saved-title">{{ cert.name }}</span>
+                                <span class="saved-date">{{ cert.issue_date }}</span>
+                            </div>
+                            <div class="saved-subtitle" style="margin-bottom: 0;">
+                                {{ cert.organization }}
+                                {% if cert.credential_link %}
+                                    | <a href="{{ cert.credential_link }}" target="_blank" style="color: var(--accent-primary); text-decoration: none;">View Credential</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <button type="button" class="btn-delete" onclick="deleteEntry('certification', {{ cert.id }})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Section: Achievements -->
+        <section id="section-achievement" class="builder-section">
+            <div class="section-header">
+                <h2>Achievements</h2>
+                <button type="button" class="btn-add" onclick="addForm('achievement')">+ Add Achievement</button>
+            </div>
+            <div class="active-forms" id="achievement-forms"></div>
+            <div class="saved-list" id="achievement-saved-list">
+                {% for ach in achievements %}
+                    <div class="saved-card" id="saved-achievement-{{ ach.id }}">
+                        <div class="saved-card-content">
+                            <div class="saved-card-header">
+                                <span class="saved-title">{{ ach.title }}</span>
+                                <span class="saved-date">{{ ach.date }}</span>
+                            </div>
+                            <div class="saved-subtitle">{{ ach.organization }}</div>
+                            {% if ach.description %}
+                                <div class="saved-detail">{{ ach.description }}</div>
+                            {% endif %}
+                        </div>
+                        <button type="button" class="btn-delete" onclick="deleteEntry('achievement', {{ ach.id }})">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <!-- Hidden Form Templates -->
+    <template id="education-template">
+        <form class="section-form" onsubmit="submitForm(event, 'education')">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="education">
+            <div class="form-grid">
+                {% for field in education_form %}
+                    <div class="form-group {% if field.name == 'description' %}full-width{% endif %}">
+                        <label for="id_edu_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-form btn-form-cancel" onclick="this.closest('.section-form').remove()">Cancel</button>
+                <button type="submit" class="btn-form btn-form-save">Save Entry</button>
+            </div>
+        </form>
+    </template>
+
+    <template id="experience-template">
+        <form class="section-form" onsubmit="submitForm(event, 'experience')">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="experience">
+            <div class="form-grid">
+                {% for field in experience_form %}
+                    <div class="form-group {% if field.name == 'description' %}full-width{% endif %}">
+                        <label for="id_exp_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-form btn-form-cancel" onclick="this.closest('.section-form').remove()">Cancel</button>
+                <button type="submit" class="btn-form btn-form-save">Save Entry</button>
+            </div>
+        </form>
+    </template>
+
+    <template id="project-template">
+        <form class="section-form" onsubmit="submitForm(event, 'project')">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="project">
+            <div class="form-grid">
+                {% for field in project_form %}
+                    <div class="form-group {% if field.name == 'description' %}full-width{% endif %}">
+                        <label for="id_proj_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-form btn-form-cancel" onclick="this.closest('.section-form').remove()">Cancel</button>
+                <button type="submit" class="btn-form btn-form-save">Save Entry</button>
+            </div>
+        </form>
+    </template>
+
+    <template id="skills-template">
+        <form class="section-form" onsubmit="submitForm(event, 'skills')">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="skills">
+            <div class="form-grid">
+                {% for field in skills_form %}
+                    <div class="form-group {% if field.name == 'skills' %}full-width{% endif %}">
+                        <label for="id_skills_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-form btn-form-cancel" onclick="this.closest('.section-form').remove()">Cancel</button>
+                <button type="submit" class="btn-form btn-form-save">Save Entry</button>
+            </div>
+        </form>
+    </template>
+
+    <template id="certification-template">
+        <form class="section-form" onsubmit="submitForm(event, 'certification')">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="certification">
+            <div class="form-grid">
+                {% for field in certification_form %}
+                    <div class="form-group">
+                        <label for="id_cert_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-form btn-form-cancel" onclick="this.closest('.section-form').remove()">Cancel</button>
+                <button type="submit" class="btn-form btn-form-save">Save Entry</button>
+            </div>
+        </form>
+    </template>
+
+    <template id="achievement-template">
+        <form class="section-form" onsubmit="submitForm(event, 'achievement')">
+            {% csrf_token %}
+            <input type="hidden" name="section" value="achievement">
+            <div class="form-grid">
+                {% for field in achievement_form %}
+                    <div class="form-group {% if field.name == 'description' %}full-width{% endif %}">
+                        <label for="id_ach_{{ field.name }}">{{ field.label }}</label>
+                        {{ field }}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-form btn-form-cancel" onclick="this.closest('.section-form').remove()">Cancel</button>
+                <button type="submit" class="btn-form btn-form-save">Save Entry</button>
+            </div>
+        </form>
+    </template>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="notification">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"/>
+        </svg>
+        <span id="toast-message">Success!</span>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // Sidebar active link switching on scroll
+        const workspace = document.getElementById('workspace');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.sidebar-link');
+
+        workspace.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (workspace.scrollTop >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add a new empty form from template
+        function addForm(section) {
+            const template = document.getElementById(`${section}-template`);
+            const container = document.getElementById(`${section}-forms`);
+            
+            // Check if there's already an active form in this section to prevent clutter, but support unlimited duplicates
+            const clone = template.content.cloneNode(true);
+            container.appendChild(clone);
+        }
+
+        // Show Toast Notification
+        function showNotification(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            if (type === 'error') {
+                toast.style.backgroundColor = '#ef4444';
+            } else {
+                toast.style.backgroundColor = '#10b981';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // AJAX Form Submission
+        function submitForm(event, section) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+
+            fetch("{% url 'save_section' id=resume.id %}", {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "X-CSRFToken": formData.get("csrfmiddlewaretoken")
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(errData => { throw errData; });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    // Prepend/append the card to the list
+                    const listContainer = document.getElementById(`${section}-saved-list`);
+                    const cardHtml = getSavedCardHtml(section, data.entry);
+                    
+                    // Convert HTML string to DOM element
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = cardHtml.trim();
+                    const newCard = tempDiv.firstChild;
+                    
+                    listContainer.appendChild(newCard);
+                    
+                    // Remove the form
+                    form.remove();
+                    
+                    showNotification(`${section.charAt(0).toUpperCase() + section.slice(1)} entry saved successfully!`);
+                }
+            })
+            .catch(error => {
+                console.error("Error saving section:", error);
+                if (error && error.errors) {
+                    // Extract form field errors and alert them nicely
+                    let errMessage = "Validation failed:\n";
+                    for (const field in error.errors) {
+                        const fieldErrors = error.errors[field].map(e => e.message).join(", ");
+                        errMessage += `- ${field}: ${fieldErrors}\n`;
+                    }
+                    showNotification(errMessage, 'error');
+                } else {
+                    showNotification("An error occurred. Please try again.", 'error');
+                }
+            });
+        }
+
+        // AJAX Delete Entry
+        function deleteEntry(section, entryId) {
+            if (!confirm("Are you sure you want to delete this entry?")) {
+                return;
+            }
+
+            // Construct AJAX request to delete
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+
+            fetch(`/delete/${section}/${entryId}/`, {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": csrfToken,
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const card = document.getElementById(`saved-${section}-${entryId}`);
+                    if (card) {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.9)';
+                        setTimeout(() => {
+                            card.remove();
+                        }, 250);
+                    }
+                    showNotification(`${section.charAt(0).toUpperCase() + section.slice(1)} entry deleted.`);
+                } else {
+                    showNotification("Failed to delete entry.", "error");
+                }
+            })
+            .catch(error => {
+                console.error("Error deleting entry:", error);
+                showNotification("An error occurred.", "error");
+            });
+        }
+
+        // Helper to format saved items dynamically
+        function getSavedCardHtml(section, entry) {
+            let title = '';
+            let subtitle = '';
+            let detail = '';
+            let dateStr = '';
+            
+            if (section === 'education') {
+                title = entry.institution;
+                subtitle = `${entry.degree} in ${entry.field_of_study}`;
+                if (entry.grade) subtitle += ` (${entry.grade})`;
+                detail = entry.description || '';
+                dateStr = `${entry.start_date} - ${entry.end_date}`;
+            } else if (section === 'experience') {
+                title = entry.company;
+                subtitle = entry.role;
+                if (entry.location) subtitle += ` | ${entry.location}`;
+                detail = entry.description || '';
+                dateStr = `${entry.start_date} - ${entry.end_date}`;
+            } else if (section === 'project') {
+                title = entry.title;
+                subtitle = entry.tech_stack;
+                let links = [];
+                if (entry.github) links.push(`<a href="${entry.github}" target="_blank">GitHub</a>`);
+                if (entry.live_demo) links.push(`<a href="${entry.live_demo}" target="_blank">Live Demo</a>`);
+                detail = (entry.description || '') + (links.length ? `<div class="card-links" style="margin-top: 0.5rem;">${links.join(' | ')}</div>` : '');
+            } else if (section === 'skills') {
+                title = entry.category_name;
+                subtitle = entry.skills;
+            } else if (section === 'certification') {
+                title = entry.name;
+                subtitle = entry.organization;
+                if (entry.credential_link) subtitle += ` | <a href="${entry.credential_link}" target="_blank">View Credential</a>`;
+                dateStr = entry.issue_date;
+            } else if (section === 'achievement') {
+                title = entry.title;
+                subtitle = entry.organization;
+                detail = entry.description || '';
+                dateStr = entry.date;
+            }
+            
+            return `
+                <div class="saved-card" id="saved-${section}-${entry.id}">
+                    <div class="saved-card-content">
+                        <div class="saved-card-header">
+                            <span class="saved-title">${title}</span>
+                            ${dateStr ? `<span class="saved-date">${dateStr}</span>` : ''}
+                        </div>
+                        <div class="saved-subtitle">${subtitle}</div>
+                        ${detail ? `<div class="saved-detail">${detail}</div>` : ''}
+                    </div>
+                    <button type="button" class="btn-delete" onclick="deleteEntry('${section}', ${entry.id})">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                            <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                        </svg>
+                        Delete
+                    </button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

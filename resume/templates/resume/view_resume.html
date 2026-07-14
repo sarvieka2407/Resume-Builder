@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.full_name }} - Resume</title>
+    <!-- Google Fonts: Inter & Georgia (System or Google) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text-color: #1e293b;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --primary-color: #1e3a8a;
+            --line-color: #cbd5e1;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: #f1f5f9;
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Action Bar (hidden in print) */
+        .action-bar {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #6366f1;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            filter: brightness(1.05);
+        }
+
+        .btn-secondary {
+            background-color: #475569;
+        }
+
+        /* Resume Page Container */
+        .resume-page {
+            background-color: white;
+            width: 100%;
+            max-width: 850px;
+            min-height: 1100px; /* Standard US Letter ratio height */
+            margin: 0 auto;
+            padding: 50px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        /* Resume Header */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-family: var(--font-family);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .professional-title {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin: 0 0 12px 0;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .contact-info span:not(:last-child)::after {
+            content: "|";
+            margin-left: 8px;
+            color: #94a3b8;
+        }
+
+        .links-info {
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .links-info a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .links-info a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .links-info span:not(:last-child)::after {
+            content: "|";
+            margin-left: 8px;
+            color: #94a3b8;
+        }
+
+        /* Section Layouts */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 1.5px solid var(--primary-color);
+            padding-bottom: 3px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section-content {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .summary-text {
+            text-align: justify;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Timeline Items (Education & Experience) */
+        .timeline-item {
+            margin-bottom: 15px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .timeline-dates {
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 2px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .timeline-desc {
+            margin: 5px 0 0 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: justify;
+            white-space: pre-line;
+            line-height: 1.5;
+        }
+
+        /* Projects List */
+        .project-item {
+            margin-bottom: 15px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .project-tech {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            background-color: #eff6ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .project-links {
+            margin-top: 4px;
+            font-size: 0.85rem;
+        }
+
+        .project-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-right: 12px;
+            font-weight: 500;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Skills Lists */
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .skills-row {
+            display: flex;
+            align-items: flex-start;
+            font-size: 0.95rem;
+        }
+
+        .skills-category {
+            font-weight: 600;
+            width: 200px;
+            color: var(--text-dark);
+            flex-shrink: 0;
+        }
+
+        .skills-list {
+            color: var(--text-light);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skills-list span::after {
+            content: "•";
+            margin-left: 6px;
+            color: #94a3b8;
+        }
+
+        .skills-list span:last-child::after {
+            content: "";
+        }
+
+        /* Certifications & Achievements list */
+        .grid-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .grid-item {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .grid-item-title {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .grid-item-subtitle {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .grid-item-date {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* Print Optimization */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                color: black;
+            }
+            .action-bar {
+                display: none;
+            }
+            .resume-page {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+                min-height: auto;
+            }
+            .section-title {
+                page-break-inside: avoid;
+            }
+            .timeline-item {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Print / Actions Header (Not shown in Print) -->
+    <div class="action-bar">
+        <a href="{% url 'build_resume' id=resume.id %}" class="btn btn-secondary">&larr; Back to Builder</a>
+        <button onclick="window.print()" class="btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 8px;">
+                <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+            </svg>
+            Print / Save PDF
+        </button>
+    </div>
+
+    <!-- The actual Resume paper -->
+    <div class="resume-page">
+        <!-- Contact Header -->
+        <div class="header">
+            <h1>{{ resume.full_name }}</h1>
+            {% if resume.professional_title %}
+                <div class="professional-title">{{ resume.professional_title }}</div>
+            {% endif %}
+            <div class="contact-info">
+                <span>{{ resume.location }}</span>
+                <span>{{ resume.email }}</span>
+                <span>{{ resume.phone }}</span>
+            </div>
+            {% if resume.github or resume.linkedin or resume.portfolio %}
+                <div class="links-info">
+                    {% if resume.linkedin %}
+                        <span><a href="{{ resume.linkedin }}" target="_blank">LinkedIn</a></span>
+                    {% endif %}
+                    {% if resume.github %}
+                        <span><a href="{{ resume.github }}" target="_blank">GitHub</a></span>
+                    {% endif %}
+                    {% if resume.portfolio %}
+                        <span><a href="{{ resume.portfolio }}" target="_blank">Portfolio</a></span>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Summary Section -->
+        {% if resume.summary %}
+            <div class="section-title">Professional Summary</div>
+            <div class="section-content">
+                <p class="summary-text">{{ resume.summary }}</p>
+            </div>
+        {% endif %}
+
+        <!-- Education Section -->
+        {% if educations %}
+            <div class="section-title">Education</div>
+            <div class="section-content">
+                {% for edu in educations %}
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span>{{ edu.institution }}</span>
+                            <span class="timeline-dates">{{ edu.start_date }} &ndash; {{ edu.end_date }}</span>
+                        </div>
+                        <div class="timeline-subtitle">
+                            <span>{{ edu.degree }} in {{ edu.field_of_study }}</span>
+                            {% if edu.location %}
+                                <span>{{ edu.location }}</span>
+                            {% endif %}
+                        </div>
+                        {% if edu.grade %}
+                            <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">{{ edu.grade }}</div>
+                        {% endif %}
+                        {% if edu.description %}
+                            <p class="timeline-desc">{{ edu.description }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Experience Section -->
+        {% if experiences %}
+            <div class="section-title">Work Experience</div>
+            <div class="section-content">
+                {% for exp in experiences %}
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span>{{ exp.company }}</span>
+                            <span class="timeline-dates">{{ exp.start_date }} &ndash; {{ exp.end_date }}</span>
+                        </div>
+                        <div class="timeline-subtitle">
+                            <span>{{ exp.role }}</span>
+                            {% if exp.location %}
+                                <span>{{ exp.location }}</span>
+                            {% endif %}
+                        </div>
+                        <p class="timeline-desc">{{ exp.description }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Projects Section -->
+        {% if projects %}
+            <div class="section-title">Projects</div>
+            <div class="section-content">
+                {% for proj in projects %}
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span style="font-weight: 700; color: var(--text-dark);">{{ proj.title }}</span>
+                            <span class="project-tech">{{ proj.tech_stack }}</span>
+                        </div>
+                        <p class="timeline-desc" style="margin-bottom: 4px;">{{ proj.description }}</p>
+                        {% if proj.github or proj.live_demo %}
+                            <div class="project-links">
+                                {% if proj.github %}
+                                    <a href="{{ proj.github }}" target="_blank">GitHub &nearr;</a>
+                                {% endif %}
+                                {% if proj.live_demo %}
+                                    <a href="{{ proj.live_demo }}" target="_blank">Live Demo &nearr;</a>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Skills Section -->
+        {% if skills %}
+            <div class="section-title">Technical Skills</div>
+            <div class="section-content">
+                <div class="skills-grid">
+                    {% for cat in skills %}
+                        <div class="skills-row">
+                            <div class="skills-category">{{ cat.category_name }}</div>
+                            <div class="skills-list">
+                                {% for s in cat.skills_list %}
+                                    <span>{{ s }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Certifications Section -->
+        {% if certifications %}
+            <div class="section-title">Certifications</div>
+            <div class="section-content">
+                <div class="grid-list">
+                    {% for cert in certifications %}
+                        <div class="grid-item">
+                            <div class="grid-item-title">
+                                {{ cert.name }}
+                                {% if cert.credential_link %}
+                                    <a href="{{ cert.credential_link }}" target="_blank" style="text-decoration: none; color: var(--primary-color); font-size: 0.8rem; margin-left: 4px;">&nearr;</a>
+                                {% endif %}
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 2px;">
+                                <span class="grid-item-subtitle">{{ cert.organization }}</span>
+                                <span class="grid-item-date">{{ cert.issue_date }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Achievements Section -->
+        {% if achievements %}
+            <div class="section-title">Honors &amp; Achievements</div>
+            <div class="section-content">
+                {% for ach in achievements %}
+                    <div class="timeline-item" style="margin-bottom: 10px;">
+                        <div class="timeline-header" style="font-size: 0.95rem;">
+                            <span>{{ ach.title }} <span style="font-weight: 400; color: var(--text-light); font-size: 0.9rem;">&ndash; {{ ach.organization }}</span></span>
+                            <span class="timeline-dates" style="font-size: 0.85rem;">{{ ach.date }}</span>
+                        </div>
+                        {% if ach.description %}
+                            <p class="timeline-desc" style="margin-top: 2px; font-size: 0.85rem;">{{ ach.description }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
